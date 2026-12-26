@@ -53,6 +53,10 @@ dependencies {
   testRuntimeOnly(libs.junit.platform.launcher)
 }
 
+jacoco {
+  toolVersion = libs.versions.jacoco.get()
+}
+
 tasks.test {
   useJUnitPlatform()
   // Enough for two Syncthings.

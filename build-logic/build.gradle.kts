@@ -15,6 +15,10 @@ dependencies {
 
 gradlePlugin {
   plugins {
+    create("wasmConsumer") {
+      id = "uk.aylett.syncthing.wasm-consumer"
+      implementationClass = "uk.aylett.syncthing.build.TranslatedConsumerPlugin"
+    }
     create("wasm") {
       id = "uk.aylett.syncthing.wasm"
       implementationClass = "uk.aylett.syncthing.build.WasmPlugin"

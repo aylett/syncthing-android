@@ -1,7 +1,10 @@
+import org.sonarqube.gradle.SonarExtension
+
 plugins {
   alias(libs.plugins.aboutlibraries)
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
+  id("uk.aylett.syncthing.wasm-consumer")
 }
 
 // Set by the release workflow, as YYYY.MMDD.N: the Nth release of that day, counting from 1.
@@ -43,6 +46,9 @@ android {
   testBuildType = testedBuildType
 
   buildTypes {
+    debug {
+      enableAndroidTestCoverage = true
+    }
     release {
       isMinifyEnabled = true
       isShrinkResources = true
@@ -57,6 +63,10 @@ android {
         testProguardFile("proguard-tests.pro")
       }
     }
+  }
+
+  testCoverage {
+    jacocoVersion = libs.versions.jacoco.get()
   }
 
   buildFeatures {
@@ -94,6 +104,19 @@ dependencies {
   androidTestImplementation(libs.androidx.test.junit)
   androidTestImplementation(libs.androidx.test.runner)
   androidTestImplementation(libs.androidx.work.testing)
+}
+
+extensions.configure<SonarExtension> {
+  properties {
+    // This module needs a device to test it, so its coverage comes from one.
+    property(
+      "sonar.coverage.jacoco.xmlReportPaths",
+      layout.buildDirectory
+        .file("reports/coverage/androidTest/debug/connected/report.xml")
+        .get()
+        .asFile.path,
+    )
+  }
 }
 
 aboutLibraries {
