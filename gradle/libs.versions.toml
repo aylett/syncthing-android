@@ -6,6 +6,8 @@ activityCompose = "1.13.1"
 coreKtx = "1.20.0"
 aboutlibraries = "15.3.0"
 spotless = "8.12.0"
+sonarqube = "7.6.0.18749"
+jacoco = "0.8.16"
 endive = "1.3.1"
 asm = "9.10.1"
 javaparser = "3.29.0"
@@ -56,3 +58,4 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }

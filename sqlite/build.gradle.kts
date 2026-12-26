@@ -84,3 +84,14 @@ dependencies {
 tasks.test {
   useJUnitPlatform()
 }
+
+jacoco {
+  toolVersion = libs.versions.jacoco.get()
+}
+
+sonar {
+  properties {
+    // Gradle does not count C as part of a JVM module.
+    property("sonar.sources", "src/main/kotlin,native")
+  }
+}

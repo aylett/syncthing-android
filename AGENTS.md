@@ -151,6 +151,20 @@ wants it, and is in `:engine` so that it can be tested without Android.
 - **Backup is off.** Syncthing's private key is the device's identity. Restoring it to a second
   device would put two devices with one identity on the network.
 
+## Sonar
+
+[SonarQube Cloud](https://sonarcloud.io/) analyses pull requests and `main`, from the `Sonar` job.
+
+- **There is no token to look after.** The job signs in with GitHub's OIDC, which also tells it which
+  organisation and project to use. Automatic analysis has to stay off in Sonar: it cannot take
+  coverage, and Sonar refuses ours while it is on.
+- **Translated code is neither instrumented nor analysed.** It is huge, and not ours.
+- **`:engine` and `:sqlite` get their coverage from the JVM tests.** `:app` gets its from an
+  emulator, running a debug build, because the tests that must pass run against the release build,
+  which cannot be instrumented. What the emulator runs of `:engine` is not counted.
+- **Never require Sonar's own check**, the one its GitHub app adds. It does not run in the merge
+  queue, which would wait for it forever.
+
 ## Documentation
 
 - **Explanation**: this file, and comments. It records why the code is shaped as it is.
